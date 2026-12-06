@@ -85,3 +85,9 @@ Why defining possible outcomes is the first step in calculating probability.
 ## Checkpoint update — 2026-12-06
 
 Permutations and combinations theory has now been covered in [the counting lesson](02-permutations-and-combinations.md). The exactly-one-subscriber follow-up remains unanswered independently. Proceed to fundamentals of probability next; revisit counting in applied probability questions. Levels 3 and 4 of the original assessment remain pending.
+
+## Transition: why we need permutations and combinations
+
+We can count the entire sample space for five binary user outcomes using 2⁵ = 32. But the event of exactly one subscriber requires counting only outcomes that meet a condition. Listing all 32 outcomes is unnecessary and becomes impractical as the number of users grows. The key is to distinguish selecting which users subscribe from arranging items in an order. This motivates permutations and combinations, which give us systematic counting shortcuts before we assign probabilities.
+
+**Next:** [Permutations and combinations](02-permutations-and-combinations.md).
