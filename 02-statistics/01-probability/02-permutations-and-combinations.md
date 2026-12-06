@@ -25,14 +25,22 @@ For example, ABC, ACB, BAC, BCA, CAB and CBA represent six permutations but one 
 - Select three of six prompts without regard to order: 120/3! = 20 groups.
 - Select four of ten product features for testing: 10!/(4!6!) = 210 groups.
 
-## Learning checkpoint — 2026-12-06
+## Applying combinations to subscription outcomes
 
-- Correctly calculated 120 permutations independently.
-- Correctly explained why ignoring order reduces the count, identifying all six arrangements of ABC as equivalent.
-- Reviewed the worked solution for selecting four of ten features.
-- Direct counting exercises are lower priority than applying counting to probability, experimentation and statistical inference for experienced product data science roles. This is a preparation judgment, not verified company-specific interview frequency.
-- Pending application: count outcomes with exactly one subscriber among five users; count groups of exactly three subscribers among ten users.
-- Future probability application: ten independent users each subscribe with probability 20%; find the probability exactly three subscribe. Solution deferred until the relevant probability concepts are taught.
+Returning to the five-user example, exactly one subscriber can be selected in 5!/(1!4!) = 5 ways. For exactly three subscribers among ten users, the count is 10!/(3!7!) = 120. Order does not matter because the identity of the subscribing group determines the outcome.
+
+The formulas assume distinct items without replacement, with 0 ≤ r ≤ n and 0! = 1. If repetition is allowed, ordered selections instead have n^r possibilities; unordered selections with repetition have C(n+r−1,r) possibilities for n ≥ 1 (an extension for later study).
+
+## Python implementation
+
+```python
+from math import perm, comb
+
+print(perm(6, 3))  # 120
+print(comb(6, 3))  # 20
+print(comb(5, 1))  # 5
+print(comb(10, 3)) # 120
+```
 
 All interview examples are simulated, not verified company interview reports.
 
