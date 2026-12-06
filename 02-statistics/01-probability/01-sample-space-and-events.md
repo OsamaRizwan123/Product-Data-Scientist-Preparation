@@ -81,3 +81,7 @@ Five users each have two possible outcomes (S or F). Find the sample space cardi
 ## Content idea
 
 Why defining possible outcomes is the first step in calculating probability.
+
+## Checkpoint update — 2026-12-06
+
+Permutations and combinations theory has now been covered in [the counting lesson](02-permutations-and-combinations.md). The exactly-one-subscriber follow-up remains unanswered independently. Proceed to fundamentals of probability next; revisit counting in applied probability questions. Levels 3 and 4 of the original assessment remain pending.
