@@ -1,5 +1,9 @@
 # Permutations and Combinations
 
+## Where we left off
+
+In [Sample Space and Events](01-sample-space-and-events.md), we counted 32 possible outcomes for five users who can subscribe or remain free. We then asked how to count outcomes with exactly one subscriber without listing all 32. Each such outcome is determined by the identity of the one subscriber. More generally, selecting which users subscribe is an unordered selection, whereas assigning distinct prompts to display positions is an ordered arrangement. These two counting problems motivate combinations and permutations respectively.
+
 ## Intuition
 Permutations count ordered arrangements; combinations count unordered selections. Assume distinct items and selection without replacement.
 
@@ -31,3 +35,7 @@ For example, ABC, ACB, BAC, BCA, CAB and CBA represent six permutations but one 
 - Future probability application: ten independent users each subscribe with probability 20%; find the probability exactly three subscribe. Solution deferred until the relevant probability concepts are taught.
 
 All interview examples are simulated, not verified company interview reports.
+
+## Transition: from counting to probability
+
+Counting tells us how many outcomes are possible and how many belong to an event, but not how likely those outcomes are. If all outcomes are equally likely, the ratio of favorable outcomes to total outcomes gives the event probability. When outcomes are not equally likely, we must account for their individual probabilities instead. The next lesson, Fundamentals of Probability, will establish these rules and explain when counting is sufficient. The independent-user subscription example will later connect combinations to the binomial distribution.
