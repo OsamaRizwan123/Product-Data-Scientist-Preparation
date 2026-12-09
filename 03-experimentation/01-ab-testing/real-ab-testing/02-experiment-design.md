@@ -1,6 +1,6 @@
 # 2. Reconstructed experiment design
 
-After checking data integrity, define the analysis before inspecting group conversion rates. Because the data are historical, these are educational reconstruction choices rather than original pre-registration.
+After checking the data, decide how to test before looking at group conversion rates. This is an old dataset, so these are our study choices, not confirmed settings from the original experiment.
 
 | Parameter | Choice |
 |---|---|
@@ -18,11 +18,13 @@ After checking data integrity, define the analysis before inspecting group conve
 | Baseline | 0.12 (hypothetical, not measured) |
 | Target effect | 0.01 absolute (illustrative, not finalized business MDE) |
 
-Secondary and guardrail metrics cannot be evaluated from these five fields. The observed window is about 22 days; individual follow-up may differ and the original observation-window definition is unknown.
+The five columns do not let us check other metrics, such as page speed. The data cover about 22 days, but we do not know how long each user was meant to be tracked.
 
-The illustrative target is a move from 12% to 13%, equivalent to 1 percentage point or 8.33% relative lift. Alpha controls false positives under the null; target beta 20% controls missed detection at the specified design effect. Neither describes the probability that a particular decision is wrong.
+The illustrative target is a move from 12% to 13%, equivalent to 1 percentage point or 8.33% relative lift. Alpha controls false positives under the null; target beta 20% controls missed detection at the specified design effect. Neither tells us the chance that our specific decision is wrong.
 
 ## Next steps (not yet completed)
-Calculate required sample size under the illustrative assumptions and compare it with 145,294 and 145,290 available users. Then examine outcome rates, estimate absolute and relative effects with uncertainty, conduct the two-sided test, and compare with a matched-exposure sensitivity analysis. Interpret statistical and business significance separately. No winner or conversion-rate result has been established.
+Calculate required sample size under the illustrative assumptions and compare it with 145,294 and 145,290 available users. Then examine outcome rates, estimate absolute and relative effects with uncertainty, conduct the two-sided test, and compare with a matched-exposure sensitivity analysis. Check whether the result is statistically significant and whether it matters to the business. We have not compared conversion rates or chosen a winner.
 
 See [effect size and power](../03-effect-size-and-power.md) for the conceptual foundation.
+
+[Run the Python code in the Jupyter notebook](landing-page-ab-test.ipynb).
