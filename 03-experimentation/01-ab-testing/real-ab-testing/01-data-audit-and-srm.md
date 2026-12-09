@@ -34,10 +34,10 @@ audit = df.groupby("user_id").agg(rows=("group","size"),
     groups=("group","nunique"), pages=("landing_page","nunique"))
 print(audit[audit.rows > 1].groupby(["groups","pages"]).size())
 ```
-Filtering mismatched rows leaves 290,585 rows and 290,584 users. This is a matched-exposure sensitivity dataset, not the primary analysis. It still requires user-level deduplication. Keeping only the latest row could discard an earlier conversion. If the outcome is any conversion during the observed window, MAX is appropriate; verify the metric definition when original documentation is available.
+Filtering mismatched rows leaves 290,585 rows and 290,584 users. Keep this as a second dataset to check later whether our cleaning choice changes the result. It still needs one row per user. Keeping only the latest row could discard an earlier conversion. If the outcome is any conversion during the observed window, MAX is appropriate; verify the metric definition when original documentation is available.
 
 ## Primary approach: approximate ITT
-Use earliest recorded group as a proxy for original assignment and any observed conversion as the user outcome. True ITT requires reliable original assignment and complete outcome measurement; these are not independently verified. Cross-group records are flagged, not silently discarded.
+Use the first recorded group as our best guess of the original group. Count a user as converted if any of their rows shows a conversion. True ITT requires reliable original assignment and complete outcome measurement; these are not independently verified. We mark users who appear in both groups instead of removing them.
 
 ```python
 itt = (df.sort_values("timestamp", kind="stable")
@@ -49,7 +49,7 @@ counts = itt.group.value_counts().reindex(["control","treatment"])
 print(counts)
 ```
 
-Verified counts: control 145,294; treatment 145,290. Total 290,584. This is a reconstructed user-level population, not proof that the earliest event is the true randomization record.
+Rechecked counts: control 145,294; treatment 145,290. Total 290,584. This is a reconstructed user-level population, not proof that the earliest event is the true randomization record.
 
 ## SRM check
 ```python
@@ -58,6 +58,8 @@ stat, p = chisquare(counts, f_exp=expected)
 print(stat, p)
 ```
 
-Expected counts: 145,292 per arm. Chi-square = 0.00005506; p = 0.9940795. At an illustrative preselected SRM threshold of 0.001, no mismatch is detected in the reconstructed assignment counts. This does not resolve exposure discrepancies or prove valid randomization.
+Expected counts: 145,292 per arm. Chi-square = 0.00005506; p = 0.9940795. Using our example SRM threshold of 0.001, we do not find evidence of a mismatch in group sizes. This does not explain why users saw the wrong page or prove random assignment worked.
 
 Next: [Reconstruct the experiment design](02-experiment-design.md).
+
+[Run the Python code in the Jupyter notebook](landing-page-ab-test.ipynb).
