@@ -1,10 +1,16 @@
-# Real A/B testing: e-commerce landing page
+# Real A/B testing: landing page
 
-This is a retrospective walkthrough of a historical experiment using ab_data.csv from Abtesting.zip. The goal is to compare old and new landing pages on user conversion. The original assignment protocol and business design documents are unavailable, so reconstructed choices are assumptions, not verified historical settings.
+We use an old e-commerce experiment to compare two landing pages. We do not have the original experiment plan, so some choices are assumptions.
 
-Read [experiment integrity](../01-design-and-integrity.md), [hypothesis testing](../02-hypothesis-testing-and-errors.md), and [power](../03-effect-size-and-power.md) alongside this case.
+## Start here
+[Open the Jupyter notebook](landing-page-ab-test.ipynb). It contains the Python code, explanations and findings for every step so far.
 
-1. [Data audit, cleaning and SRM](01-data-audit-and-srm.md)
-2. [Reconstructed experiment design](02-experiment-design.md)
+To run it, install pandas and scipy, and place ab_data.csv or Abtesting.zip next to the notebook. The raw data is not included in this public repo.
 
-Status: data audit and design discussion completed; sample-size calculation and outcome analysis pending. The raw dataset is not redistributed here. Place your own ab_data.csv in the working directory to reproduce the code.
+Written notes:
+1. [Data checks, cleaning and SRM](01-data-audit-and-srm.md)
+2. [Experiment design](02-experiment-design.md)
+
+Theory: [Design](../01-design-and-integrity.md), [Hypothesis testing](../02-hypothesis-testing-and-errors.md), [Power and MDE](../03-effect-size-and-power.md).
+
+We have not calculated sample size or compared conversion rates yet.
