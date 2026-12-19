@@ -10,7 +10,7 @@ Probability measures uncertainty. Before assigning probabilities, we must specif
 | Outcome | One possible result | Roll a 4 |
 | Sample space (Ω) | Set of all possible outcomes | {1,2,3,4,5,6} |
 | Event (A) | A subset of the sample space | {2,4,6} |
-| Cardinality | Number of elements in a set | |Ω| = 6, |A| = 3 |
+| Cardinality | Number of elements in a set | \|Ω\| = 6, \|A\| = 3 |
 
 An event occurs when the observed outcome belongs to it. The notation A ⊆ Ω means every outcome in A belongs to Ω.
 
