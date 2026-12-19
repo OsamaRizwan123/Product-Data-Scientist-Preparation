@@ -47,3 +47,5 @@ All interview examples are simulated, not verified company interview reports.
 ## Transition: from counting to probability
 
 Counting tells us how many outcomes are possible and how many belong to an event, but not how likely those outcomes are. If all outcomes are equally likely, the ratio of favorable outcomes to total outcomes gives the event probability. When outcomes are not equally likely, we must account for their individual probabilities instead. The next lesson, Fundamentals of Probability, will establish these rules and explain when counting is sufficient. The independent-user subscription example will later connect combinations to the binomial distribution.
+
+**Next:** [03 — Fundamentals of Probability](03-fundamentals-of-probability.md).
